@@ -1,0 +1,33 @@
+{
+  "source_workbook": "C:\\Users\\manoj\\OneDrive\\Documents\\MOVIE BUDDY\\data\\movie_buddy_starter_3000.xlsx",
+  "output_dir": "C:\\Users\\manoj\\OneDrive\\Documents\\MOVIE BUDDY\\data\\processed",
+  "sheet_row_counts": {
+    "Titles": 3000,
+    "Where to watch": 8886,
+    "Data dictionary": 46,
+    "Sources and credits": 5
+  },
+  "titles_store_count": 3000,
+  "type_counts": {
+    "Movie": 2477,
+    "Series": 523
+  },
+  "certification_in_counts": {
+    "UA": 541,
+    "U/A 13+": 163,
+    "Unknown": 1226,
+    "A": 309,
+    "U": 497,
+    "U/A 7+": 33,
+    "U/A 16+": 230,
+    "U/A": 1
+  },
+  "unique_platform_groups": 22,
+  "access_type_counts": {
+    "Subscription": 4472,
+    "Rent": 2103,
+    "Buy": 1274,
+    "Free with ads": 1018,
+    "Free": 19
+  }
+}

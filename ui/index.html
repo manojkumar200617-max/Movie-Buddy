@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Buddy – AI Movie &amp; Series Finder</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'electric-blue': '#3478F6',
+                        'on-electric-blue': '#141414',
+                        'success': '#22C55E',
+                        'on-success': '#052E16',
+                        'light-primary': '#0055C7',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#256EEC',
+                        'light-on-primary-container': '#FEFCFF',
+                        'light-secondary': '#485D90',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#D9E2FF',
+                        'light-on-secondary-container': '#172E5F',
+                        'light-tertiary': '#984300',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-tertiary-container': '#FFDBCA',
+                        'light-on-tertiary-container': '#331200',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#FAF8FF',
+                        'light-on-background': '#191B23',
+                        'light-surface': '#FAF8FF',
+                        'light-surface-dim': '#D8D9E4',
+                        'light-surface-bright': '#FFFFFF',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#F2F3FE',
+                        'light-surface-container': '#ECEDF8',
+                        'light-surface-container-high': '#E7E7F2',
+                        'light-surface-container-highest': '#E1E2ED',
+                        'light-on-surface': '#191B23',
+                        'light-on-surface-variant': '#424654',
+                        'light-outline': '#727786',
+                        'light-outline-variant': '#C2C6D7',
+                        'dark-primary': '#B0C6FF',
+                        'dark-on-primary': '#002C6F',
+                        'dark-primary-container': '#256EEC',
+                        'dark-on-primary-container': '#FFFFFF',
+                        'dark-secondary': '#B0C6FF',
+                        'dark-on-secondary': '#172E5F',
+                        'dark-secondary-container': '#304577',
+                        'dark-on-secondary-container': '#D9E2FF',
+                        'dark-tertiary': '#FFB68E',
+                        'dark-on-tertiary': '#532200',
+                        'dark-tertiary-container': '#E56F1A',
+                        'dark-on-tertiary-container': '#2A2A2A',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#0B0E15',
+                        'dark-on-background': '#F1F3FA',
+                        'dark-surface': '#11131B',
+                        'dark-surface-dim': '#0B0E15',
+                        'dark-surface-bright': '#272A32',
+                        'dark-surface-container-lowest': '#080A10',
+                        'dark-surface-container-low': '#161923',
+                        'dark-surface-container': '#1C202C',
+                        'dark-surface-container-high': '#252A38',
+                        'dark-surface-container-highest': '#2F3546',
+                        'dark-on-surface': '#F1F3FA',
+                        'dark-on-surface-variant': '#A9B0C4',
+                        'dark-outline': '#72798F',
+                        'dark-outline-variant': '#2E3446',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'body': ['"Instrument Sans"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+                        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+                        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+                        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-electric-blue selection:text-light-on-primary-container">
+
+    <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Top Navigation -->
+        <header
+            class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/85 dark:bg-dark-surface/85 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-gutter-md">
+                <!-- Brand Logo -->
+                <a href="#home"
+                    class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-md">
+                    <span
+                        class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container shadow-sm">
+                        <span class="material-symbols-outlined text-title-lg"
+                            style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">movie</span>
+                    </span>
+                    <span
+                        class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight"
+                        data-design-text-token="title-lg">Movie Buddy</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+                    <a href="#home"
+                        class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-electric-blue transition-colors duration-state-change ease-state-change"
+                        data-design-text-token="label-lg">Home</a>
+                    <a href="#discover"
+                        class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-electric-blue transition-colors duration-state-change ease-state-change"
+                        data-design-text-token="label-lg">Discover</a>
+                    <a href="#about"
+                        class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-electric-blue transition-colors duration-state-change ease-state-change"
+                        data-design-text-token="label-lg">About</a>
+                </nav>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-gutter-sm">
+                    <button id="nav-search-btn" type="button" aria-label="Focus movie search"
+                        data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+                    </button>
+
+                    <button id="theme-toggle-btn" type="button" aria-label="Toggle dark and light theme"
+                        data-component-id="button-icon" data-component-type="button" data-component-variant="icon"
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+                        <span id="theme-icon" class="material-symbols-outlined text-title-lg"
+                            aria-hidden="true">light_mode</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu"
+                class="hidden md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-4 py-3">
+                <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+                    <a href="#home"
+                        class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
+                        data-design-text-token="label-lg">Home</a>
+                    <a href="#discover"
+                        class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
+                        data-design-text-token="label-lg">Discover</a>
+                    <a href="#about"
+                        class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"
+                        data-design-text-token="label-lg">About</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1">
+
+            <!-- Hero Section -->
+            <section id="home"
+                class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-gradient-to-b from-light-surface-container-low via-light-background to-light-background dark:from-dark-surface-container-low dark:via-dark-background dark:to-dark-background">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-16 text-center">
+                    <h1 data-component-id="typography-display" data-component-type="typography"
+                        data-component-variant="display" data-design-text-token="display-lg"
+                        class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance mb-4">
+                        Find your next favourite movie.</h1>
+
+                    <p data-component-id="typography-body" data-component-type="typography"
+                        data-component-variant="body" data-design-text-token="body-lg"
+                        class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl mx-auto text-pretty mb-8">
+                        Tell us your vibe. We&#39;ll find the perfect movie or series for you.</p>
+
+                    <!-- AI Natural-Language Search Box -->
+                    <form id="hero-search-form" class="max-w-3xl mx-auto mb-8">
+                        <div
+                            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm p-2 rounded-xl sm:rounded-full bg-light-surface-container/90 dark:bg-dark-surface-container/90 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant shadow-xl focus-within:border-electric-blue focus-within:ring-2 focus-within:ring-electric-blue/30">
+                            <label for="hero-search-input" class="sr-only font-label text-label-md"
+                                data-design-text-token="label-md">Describe what you feel like watching</label>
+                            <div class="flex items-center flex-1 px-3 py-1.5">
+                                <span class="material-symbols-outlined text-electric-blue mr-3 shrink-0"
+                                    aria-hidden="true">auto_awesome</span>
+                                <input id="hero-search-input" type="search"
+                                    placeholder="Describe what you feel like watching..."
+                                    class="w-full bg-transparent border-none text-light-on-surface dark:text-dark-on-surface placeholder-light-on-surface-variant dark:placeholder-dark-on-surface-variant focus:ring-0 focus:outline-none font-body text-body-lg">
+                            </div>
+                            <button id="hero-search-btn" type="submit" data-component-id="button-primary"
+                                data-component-type="button" data-component-variant="primary"
+                                class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg shadow-md hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-transform duration-state-change ease-state-change shrink-0">
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                                <span data-design-text-token="label-lg">Search Movies</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Example Prompts (4 Clickable Cards) -->
+                    <div class="max-w-4xl mx-auto">
+                        <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-3"
+                            data-design-text-token="label-md">Try an example vibe</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md text-left">
+                            <button type="button" data-prompt="Something light about friendship in Kannada."
+                                data-preset="kannada-friendship" data-component-id="card-interactive-2"
+                                data-component-type="card" data-component-variant="interactive"
+                                class="prompt-card group rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant p-4 text-left hover:border-electric-blue hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-transform duration-state-change ease-state-change h-full flex flex-col justify-between gap-2">
+                                <span class="material-symbols-outlined text-electric-blue text-title-md"
+                                    aria-hidden="true">diversity_3</span>
+                                <span
+                                    class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty"
+                                    data-design-text-token="body-md">Something light about friendship in Kannada.</span>
+                            </button>
+
+                            <button type="button" data-prompt="Feel-good Hindi movies under 2 hours."
+                                data-preset="hindi-under-2h" data-component-id="card-interactive-2"
+                                data-component-type="card" data-component-variant="interactive"
+                                class="prompt-card group rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant p-4 text-left hover:border-electric-blue hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-transform duration-state-change ease-state-change h-full flex flex-col justify-between gap-2">
+                                <span class="material-symbols-outlined text-electric-blue text-title-md"
+                                    aria-hidden="true">schedule</span>
+                                <span
+                                    class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty"
+                                    data-design-text-token="body-md">Feel-good Hindi movies under 2 hours.</span>
+                            </button>
+
+                            <button type="button" data-prompt="Family-friendly movies for tonight."
+                                data-preset="family-tonight" data-component-id="card-interactive-2"
+                                data-component-type="card" data-component-variant="interactive"
+                                class="prompt-card group rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant p-4 text-left hover:border-electric-blue hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-transform duration-state-change ease-state-change h-full flex flex-col justify-between gap-2">
+                                <span class="material-symbols-outlined text-electric-blue text-title-md"
+                                    aria-hidden="true">family_restroom</span>
+                                <span
+                                    class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty"
+                                    data-design-text-token="body-md">Family-friendly movies for tonight.</span>
+                            </button>
+
+                            <button type="button" data-prompt="Free-to-watch comedy movies in India."
+                                data-preset="free-comedy" data-component-id="card-interactive-2"
+                                data-component-type="card" data-component-variant="interactive"
+                                class="prompt-card group rounded-md bg-light-surface-container/80 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant p-4 text-left hover:border-electric-blue hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-transform duration-state-change ease-state-change h-full flex flex-col justify-between gap-2">
+                                <span class="material-symbols-outlined text-electric-blue text-title-md"
+                                    aria-hidden="true">sentiment_satisfied</span>
+                                <span
+                                    class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty"
+                                    data-design-text-token="body-md">Free-to-watch comedy movies in India.</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Filter Section -->
+            <section id="discover" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+                <div
+                    class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-4">
+                        <div class="flex items-center gap-gutter-sm">
+                            <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">tune</span>
+                            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface"
+                                data-design-text-token="title-lg">Smart Filters</h2>
+                        </div>
+
+                        <div class="flex items-center gap-gutter-sm">
+                            <button id="toggle-advanced-filters-btn" type="button" aria-expanded="false"
+                                class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:border-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                                <span data-design-text-token="label-md">More Filters</span>
+                                <span id="advanced-filters-chevron" class="material-symbols-outlined text-body-md"
+                                    aria-hidden="true">expand_more</span>
+                            </button>
+
+                            <button id="reset-filters-btn" type="button"
+                                class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full text-light-primary dark:text-dark-primary font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                                <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+                                <span data-design-text-token="label-md">Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary Filter Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+                        <!-- Language -->
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Language</span>
+                            <select id="filter-language"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30">
+                                <option value="all">All Languages</option>
+                                <option value="Kannada">Kannada</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Tamil">Tamil</option>
+                                <option value="Telugu">Telugu</option>
+                                <option value="Malayalam">Malayalam</option>
+                                <option value="English">English</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </label>
+
+                        <!-- Content Type -->
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Content Type</span>
+                            <select id="filter-type"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30">
+                                <option value="all">Movies &amp; Series</option>
+                                <option value="Movie">Movie</option>
+                                <option value="Series">Series</option>
+                            </select>
+                        </label>
+
+                        <!-- Runtime -->
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Runtime</span>
+                            <select id="filter-runtime"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30">
+                                <option value="all">Any Runtime</option>
+                                <option value="under-2h">Under 2 hours</option>
+                                <option value="2h-to-2h30">2 to 2.5 hours</option>
+                                <option value="over-2h30">2.5+ hours / Series</option>
+                            </select>
+                        </label>
+
+                        <!-- Streaming Platform -->
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Streaming Platform (India)</span>
+                            <select id="filter-platform"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30">
+                                <option value="all">All Platforms</option>
+                                <option value="Prime Video">Prime Video</option>
+                                <option value="Netflix">Netflix</option>
+                                <option value="Disney+ Hotstar">Disney+ Hotstar</option>
+                                <option value="JioCinema">JioCinema</option>
+                                <option value="SonyLIV">SonyLIV</option>
+                                <option value="ZEE5">ZEE5</option>
+                                <option value="YouTube">YouTube</option>
+                            </select>
+                        </label>
+
+                        <!-- Who is Watching -->
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Who is Watching</span>
+                            <select id="filter-audience"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/30">
+                                <option value="all">Anyone</option>
+                                <option value="Alone">Alone</option>
+                                <option value="Friends">Friends</option>
+                                <option value="Family">Family</option>
+                                <option value="Partner">Partner</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <!-- Quick Toggles Row -->
+                    <div
+                        class="flex flex-wrap items-center gap-gutter-sm mt-4 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                        <button id="filter-free-btn" type="button" aria-pressed="false" data-component-id="chip-action"
+                            data-component-type="chip" data-component-variant="filter"
+                            class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:border-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change ease-state-change">
+                            <span class="material-symbols-outlined text-body-md" aria-hidden="true">sell</span>
+                            <span data-design-text-token="label-md">Free to watch</span>
+                        </button>
+
+                        <span
+                            class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant ml-2"
+                            data-design-text-token="label-md">Mood:</span>
+                        <button type="button" data-mood="Feel-good"
+                            class="mood-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:border-electric-blue">Feel-good</button>
+                        <button type="button" data-mood="Friendship"
+                            class="mood-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:border-electric-blue">Friendship</button>
+                        <button type="button" data-mood="Comedy"
+                            class="mood-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:border-electric-blue">Comedy</button>
+                        <button type="button" data-mood="Emotional"
+                            class="mood-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:border-electric-blue">Emotional</button>
+                    </div>
+
+                    <!-- Expandable Advanced Filters (Era, Genre, Certification, Intensity & Content to Avoid) -->
+                    <div id="advanced-filters-panel"
+                        class="hidden mt-4 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Release Year / Era</span>
+                            <select id="filter-era"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue">
+                                <option value="all">Any Era</option>
+                                <option value="2020s">2020s (Recent)</option>
+                                <option value="2010s">2010s</option>
+                                <option value="2000s">2000s &amp; Classics</option>
+                            </select>
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Genre</span>
+                            <select id="filter-genre"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue">
+                                <option value="all">All Genres</option>
+                                <option value="Comedy">Comedy</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Slice of Life">Slice of Life</option>
+                                <option value="Thriller">Thriller</option>
+                            </select>
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Certification</span>
+                            <select id="filter-cert"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue">
+                                <option value="all">All Certifications</option>
+                                <option value="U">U (Universal)</option>
+                                <option value="U/A 13+">U/A 13+</option>
+                                <option value="U/A 16+">U/A 16+</option>
+                                <option value="A">A (Adults Only)</option>
+                            </select>
+                        </label>
+
+                        <label class="flex flex-col gap-1.5">
+                            <span
+                                class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="label-md">Intensity &amp; Content to Avoid</span>
+                            <select id="filter-intensity"
+                                class="rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md px-3 py-2 focus:border-electric-blue">
+                                <option value="all">Any Intensity</option>
+                                <option value="Light">Light (No gore, no jump scares)</option>
+                                <option value="Moderate">Moderate (Mild tension)</option>
+                                <option value="Intense">Intense (High drama)</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Recommendation Section -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-6">
+                    <div>
+                        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                            data-design-text-token="headline-lg">Your Movie Matches</h2>
+                        <p id="matches-subtitle"
+                            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"
+                            data-design-text-token="body-md">Showing 5 curated picks available to stream in India</p>
+                    </div>
+                    <span id="active-vibe-pill"
+                        class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                        <span data-design-text-token="label-md">Vibe: Feel-good &amp; Friendship</span>
+                    </span>
+                </div>
+
+                <!-- Movie Matches Grid (Up to 5 cards) -->
+                <div id="matches-grid"
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+                    <!-- Populated dynamically by script below, with initial 5 cards rendered on load -->
+                </div>
+
+                <!-- No Results State -->
+                <div id="no-results-state"
+                    class="hidden rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-10 text-center max-w-xl mx-auto my-8">
+                    <span
+                        class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-electric-blue mb-4">
+                        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">movie_filter</span>
+                    </span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-2"
+                        data-design-text-token="headline-md">No perfect match found!</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mb-6"
+                        data-design-text-token="body-md">
+                        Try relaxing filters such as runtime, language, or access type so Movie Buddy can widen your
+                        matches.
+                    </p>
+                    <button id="empty-reset-btn" type="button" data-component-id="button-primary"
+                        data-component-type="button" data-component-variant="primary"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                        <span data-design-text-token="label-lg">Reset All Filters</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div
+                    class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+                    <div class="max-w-2xl">
+                        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-2"
+                            data-design-text-token="headline-md">How Movie Buddy works</h2>
+                        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                            data-design-text-token="body-md">
+                            Movie Buddy uses AI retrieval-augmented matching to understand your mood, language
+                            preference, and watch company—then checks legal streaming, free, rent, and buy availability
+                            across Indian OTT platforms.
+                        </p>
+                    </div>
+                    <button id="open-chat-from-about-btn" type="button" data-component-id="button-with-icon"
+                        data-component-type="button" data-component-variant="with-icon"
+                        class="inline-flex items-center gap-gutter-sm px-5 py-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:border-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue shrink-0">
+                        <span class="material-symbols-outlined text-electric-blue" aria-hidden="true">smart_toy</span>
+                        <span data-design-text-token="label-lg">Ask Movie Buddy</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer
+            class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+                <div>
+                    <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        data-design-text-token="title-md">Movie Buddy – Discover movies by vibe.</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1"
+                        data-design-text-token="body-sm">
+                        This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability
+                        by JustWatch.
+                    </p>
+                </div>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
+                    data-design-text-token="mono-sm">
+                    India OTT Index • Sample UI Data
+                </p>
+            </div>
+        </footer>
+
+        <!-- Floating AI Chat Assistant -->
+        <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-gutter-md">
+            <!-- Chat Panel -->
+            <aside id="ai-chat-panel" aria-label="Movie Buddy AI Assistant"
+                class="hidden w-[calc(100vw-2.5rem)] sm:w-96 rounded-xl bg-light-surface-container/95 dark:bg-dark-surface-container/95 backdrop-blur-md border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden flex flex-col">
+                <div
+                    class="px-4 py-3 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                    <div class="flex items-center gap-gutter-sm">
+                        <span
+                            class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">smart_toy</span>
+                        </span>
+                        <div>
+                            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight"
+                                data-design-text-token="title-md">Movie Buddy AI</h3>
+                            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                                data-design-text-token="body-sm">Ask follow-ups to refine matches</p>
+                        </div>
+                    </div>
+                    <button id="close-chat-btn" type="button" aria-label="Close AI chat"
+                        class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                    </button>
+                </div>
+
+                <!-- Messages -->
+                <div id="chat-messages" class="p-4 space-y-3 max-h-72 overflow-y-auto">
+                    <div
+                        class="rounded-lg rounded-tl-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
+                            data-design-text-token="body-md">
+                            Hey! I&#39;ve lined up 5 feel-good picks streaming in India. Want something more emotional,
+                            similar to one of these, or strictly free to watch?
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Follow-up Suggestion Chips -->
+                <div class="px-4 pb-2 flex flex-wrap gap-1.5">
+                    <button type="button" data-followup="Show me something more emotional."
+                        class="followup-chip px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-electric-blue hover:text-light-on-surface dark:hover:text-dark-on-surface">Show
+                        me something more emotional.</button>
+                    <button type="button" data-followup="Find movies similar to this one."
+                        class="followup-chip px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-electric-blue hover:text-light-on-surface dark:hover:text-dark-on-surface">Find
+                        movies similar to this one.</button>
+                    <button type="button" data-followup="Only show free movies."
+                        class="followup-chip px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:border-electric-blue hover:text-light-on-surface dark:hover:text-dark-on-surface">Only
+                        show free movies.</button>
+                </div>
+
+                <!-- Chat Input -->
+                <form id="chat-form"
+                    class="p-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+                    <label for="chat-input" class="sr-only">Ask Movie Buddy a follow-up question</label>
+                    <input id="chat-input" type="text" placeholder="Ask a follow-up..."
+                        class="flex-1 px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface placeholder-light-on-surface-variant dark:placeholder-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-electric-blue focus:ring-1 focus:ring-electric-blue font-body text-body-md">
+                    <button type="submit" aria-label="Send message"
+                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue shrink-0">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+                    </button>
+                </form>
+            </aside>
+
+            <!-- Floating Launcher Button -->
+            <button id="chat-launcher-btn" type="button" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center gap-gutter-sm px-5 py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg shadow-xl hover:opacity-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+                <span data-design-text-token="label-lg">Ask Movie Buddy</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script
+        data-stitch-original-script="90be2619c747bc1b===../../images/poster_kirik_party.jpg|||feb2b062b5381e2e===../../images/poster_karwaan.jpg|||518c388e6626e811===../../images/poster_panchayat.jpg|||c3242b956dd1432b===../../images/poster_chhichhore.jpg|||cbd0e4b447c694b7===../../images/poster_charlie.jpg|||90be2619c747bc1b===../../images/poster_kirik_party.jpg|||feb2b062b5381e2e===../../images/poster_karwaan.jpg">
+            (function () {
+                const CATALOG = [
+                    {
+                        id: 'kirik-party',
+                        title: 'Kirik Party',
+                        type: 'Movie',
+                        year: 2016,
+                        era: '2010s',
+                        language: 'Kannada',
+                        duration: '2h 39m',
+                        runtimeBucket: 'over-2h30',
+                        rating: '8.3 / 10',
+                        genre: 'Comedy',
+                        moods: ['Feel-good', 'Friendship', 'Comedy'],
+                        audience: ['Friends', 'Alone', 'Partner'],
+                        cert: 'U',
+                        intensity: 'Light',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCNuZbKLZgIbTItA-to7TcMJfncBnSpd7ttxuJEMUMmzJLvx7A3ToArd3cG2JTu_u0VEvCuOa453Heio_IAhHxesC4Xrjj2cpjw-TXGet0_TcPfhpe_CDhInCW2IenCyAKHslWUW2v9IVgmCKPLA0uC09BZVxFTzUjNDPwA6qtP42xoeHtadeGRoX6Jndm_6CA2vzguz-0q4y6YwlbuVmSsy846XWdjOYlOr0VHg6_EyXbiDXICKZMyK5aq14Q',
+                        hook: 'A carefree mechanical engineering student finds purpose through friendship, campus chaos, and first love.',
+                        vibeReason: 'Captures effortless hostel camaraderie and upbeat Kannada music without heavy melodrama.',
+                        platform: 'Prime Video',
+                        accessType: 'Subscription',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/movie/432693-kirik-party'
+                    },
+                    {
+                        id: 'karwaan',
+                        title: 'Karwaan',
+                        type: 'Movie',
+                        year: 2018,
+                        era: '2010s',
+                        language: 'Hindi',
+                        duration: '1h 54m',
+                        runtimeBucket: 'under-2h',
+                        rating: '7.6 / 10',
+                        genre: 'Adventure',
+                        moods: ['Feel-good', 'Friendship', 'Comedy'],
+                        audience: ['Alone', 'Friends', 'Partner', 'Family'],
+                        cert: 'U/A 13+',
+                        intensity: 'Light',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBUnYCJ6M5uvQHpdBW2v1Yn21HEHFUMdJBN79ZXDY9LydJIwhSCp7raNqlykd04Degpj_3htlof9tg_W-Qpu6zTY0x9dEKZkBXPTDVd_abF2qUh19kvlrrghe6AA10TllxglZjFqyyvZbwaOVyZPLP6DDGl_NLpToY4sa7BPodTNpDA816_VIGgz08zQRud46G1vwpQJbCuq85V5zkxDrsYRY14G5s7FtNA_vMDqob6DzpLPeYZfhJIow',
+                        hook: 'Two mismatched friends and a spirited teenager take an unexpected road trip across scenic Kerala.',
+                        vibeReason: 'Breezy under-2-hour pacing with dry humour, warm conversations, and soothing coastal visuals.',
+                        platform: 'Prime Video',
+                        accessType: 'Subscription',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/movie/506667-karwaan'
+                    },
+                    {
+                        id: 'panchayat',
+                        title: 'Panchayat',
+                        type: 'Series',
+                        year: 2020,
+                        era: '2020s',
+                        language: 'Hindi',
+                        duration: '3 Seasons',
+                        runtimeBucket: 'over-2h30',
+                        rating: '8.9 / 10',
+                        genre: 'Comedy',
+                        moods: ['Feel-good', 'Comedy', 'Friendship'],
+                        audience: ['Family', 'Friends', 'Partner', 'Alone'],
+                        cert: 'U/A 13+',
+                        intensity: 'Light',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCsTkS2pUJ75MpO558axhQ-V9ozxLCO-vgUWb3prsf5rpnfXWsxiAG2g6MeYx_o0A5OHt5eLjO1Vd-WXJ8YIO4l51MJDwMQVNy1bJqmOQzZU6DfkqIga4LO__m9DTHi0n38_SBnQ66HR4vrXyopuFUobNSAlGc95Xi0DezAmL8SfrE_ifduOrGWZF3x1aT0074iDLQya_5FF1NfqS61h4EqI8__HYwPTupiECbS2Vo5LpH_3QDWTmxBkMzb',
+                        hook: 'An engineering graduate reluctantly takes a village secretary job and discovers warmth in rural Phulera.',
+                        vibeReason: 'Clean, gentle humour and heartfelt community bonds that work effortlessly for family viewing.',
+                        platform: 'Prime Video',
+                        accessType: 'Subscription',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/tv/101352-panchayat'
+                    },
+                    {
+                        id: 'chhichhore',
+                        title: 'Chhichhore',
+                        type: 'Movie',
+                        year: 2019,
+                        era: '2010s',
+                        language: 'Hindi',
+                        duration: '2h 23m',
+                        runtimeBucket: '2h-to-2h30',
+                        rating: '8.3 / 10',
+                        genre: 'Drama',
+                        moods: ['Feel-good', 'Friendship', 'Emotional'],
+                        audience: ['Family', 'Friends', 'Partner'],
+                        cert: 'U/A 13+',
+                        intensity: 'Moderate',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAnwdqQE-w_KUAZ0SliyIP76uJJqErvtuWprWCHvq-ucWMoy8Mj0Dz6uyNdi-fSHR28XL_b2YcZDYemQVawOXUEwqufBA8NdEwR2fOX7Pw3LNMp9IwttPxooNN3epi1c8-YE9l7ES82SyDJfuDvo0gvw_ll3wQiVysVVQvqCNRZTy66iA5_BDCHZy_-0asty4vNSHUN7fcH9yPpmbJHxkvZY7a1BPYm6_z1I4N3s6Jf1IiQdhMX49YccqAmiA',
+                        hook: 'Middle-aged college friends reunite to remind a teenager that failure never defines a life.',
+                        vibeReason: 'Balances laugh-out-loud hostel nostalgia with a deeply uplifting emotional core.',
+                        platform: 'Disney+ Hotstar',
+                        accessType: 'Subscription',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/movie/591278-chhichhore'
+                    },
+                    {
+                        id: '777-charlie',
+                        title: '777 Charlie',
+                        type: 'Movie',
+                        year: 2022,
+                        era: '2020s',
+                        language: 'Kannada',
+                        duration: '2h 44m',
+                        runtimeBucket: 'over-2h30',
+                        rating: '8.7 / 10',
+                        genre: 'Adventure',
+                        moods: ['Emotional', 'Feel-good'],
+                        audience: ['Family', 'Alone', 'Partner'],
+                        cert: 'U',
+                        intensity: 'Moderate',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ4mLxU7UfOLZl6picAvEdGCCsHJTQ-ADTKDVgCZQFv7Y9qXVWY4A5Dl5X4DEhXTFA2kmayiWIxRb_9O-Yi6ciDwrEf541YGB5WhYn3MNO_zNmfKek7M58wn_fMSdZJVS0CU_DrHSQVYCn07sjLSX9vm7KxXEt_IOjsV03DQPdRXbs_KPbNgRC7rGxd8gJzXRkFGL98S3VEFAiLcHzkLEYoI_TcheFSCu7OD4gxEWapL5bupHcP6w',
+                        hook: 'A lonely factory worker’s rigid life transforms when an energetic Labrador enters his world.',
+                        vibeReason: 'Deeply moving Kannada road-trip drama celebrated for warmth, empathy, and family appeal.',
+                        platform: 'JioCinema',
+                        accessType: 'Free',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/movie/715931-777-charlie'
+                    },
+                    {
+                        id: 'sarkari-kasaragodu',
+                        title: 'Sarkari Hi. Pra. Shaale, Kasaragodu',
+                        type: 'Movie',
+                        year: 2018,
+                        era: '2010s',
+                        language: 'Kannada',
+                        duration: '2h 25m',
+                        runtimeBucket: '2h-to-2h30',
+                        rating: '8.6 / 10',
+                        genre: 'Comedy',
+                        moods: ['Feel-good', 'Friendship', 'Comedy'],
+                        audience: ['Family', 'Friends', 'Alone'],
+                        cert: 'U',
+                        intensity: 'Light',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCNuZbKLZgIbTItA-to7TcMJfncBnSpd7ttxuJEMUMmzJLvx7A3ToArd3cG2JTu_u0VEvCuOa453Heio_IAhHxesC4Xrjj2cpjw-TXGet0_TcPfhpe_CDhInCW2IenCyAKHslWUW2v9IVgmCKPLA0uC09BZVxFTzUjNDPwA6qtP42xoeHtadeGRoX6Jndm_6CA2vzguz-0q4y6YwlbuVmSsy846XWdjOYlOr0VHg6_EyXbiDXICKZMyK5aq14Q',
+                        hook: 'Students in a border-town Kannada school band together with gentle humour to save their classroom.',
+                        vibeReason: 'Light-hearted, nostalgic Kannada comedy-drama that is completely free to stream in India.',
+                        platform: 'YouTube',
+                        accessType: 'Free',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/movie/544634'
+                    },
+                    {
+                        id: 'gol-maal-1979',
+                        title: 'Gol Maal',
+                        type: 'Movie',
+                        year: 1979,
+                        era: '2000s',
+                        language: 'Hindi',
+                        duration: '1h 58m',
+                        runtimeBucket: 'under-2h',
+                        rating: '8.5 / 10',
+                        genre: 'Comedy',
+                        moods: ['Feel-good', 'Comedy'],
+                        audience: ['Family', 'Friends', 'Alone'],
+                        cert: 'U',
+                        intensity: 'Light',
+                        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBUnYCJ6M5uvQHpdBW2v1Yn21HEHFUMdJBN79ZXDY9LydJIwhSCp7raNqlykd04Degpj_3htlof9tg_W-Qpu6zTY0x9dEKZkBXPTDVd_abF2qUh19kvlrrghe6AA10TllxglZjFqyyvZbwaOVyZPLP6DDGl_NLpToY4sa7BPodTNpDA816_VIGgz08zQRud46G1vwpQJbCuq85V5zkxDrsYRY14G5s7FtNA_vMDqob6DzpLPeYZfhJIow',
+                        hook: 'A young job-seeker invents a twin brother without a moustache to keep his traditional boss happy.',
+                        vibeReason: 'Timeless, clean situational comedy under 2 hours and available free in India.',
+                        platform: 'YouTube',
+                        accessType: 'Free',
+                        checkedDate: '07 Dec 2026',
+                        tmdbUrl: 'https://www.themoviedb.org/movie/55644-gol-maal'
+                    }
+                ];
+
+                const state = {
+                    query: '',
+                    language: 'all',
+                    type: 'all',
+                    runtime: 'all',
+                    platform: 'all',
+                    audience: 'all',
+                    era: 'all',
+                    genre: 'all',
+                    cert: 'all',
+                    intensity: 'all',
+                    freeOnly: false,
+                    mood: null
+                };
+
+                const els = {
+                    grid: document.getElementById('matches-grid'),
+                    noResults: document.getElementById('no-results-state'),
+                    subtitle: document.getElementById('matches-subtitle'),
+                    vibePill: document.getElementById('active-vibe-pill'),
+                    searchForm: document.getElementById('hero-search-form'),
+                    searchInput: document.getElementById('hero-search-input'),
+                    navSearchBtn: document.getElementById('nav-search-btn'),
+                    themeToggleBtn: document.getElementById('theme-toggle-btn'),
+                    themeIcon: document.getElementById('theme-icon'),
+                    mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+                    mobileMenu: document.getElementById('mobile-menu'),
+                    toggleAdvBtn: document.getElementById('toggle-advanced-filters-btn'),
+                    advPanel: document.getElementById('advanced-filters-panel'),
+                    advChevron: document.getElementById('advanced-filters-chevron'),
+                    resetBtn: document.getElementById('reset-filters-btn'),
+                    emptyResetBtn: document.getElementById('empty-reset-btn'),
+                    freeBtn: document.getElementById('filter-free-btn'),
+                    langSelect: document.getElementById('filter-language'),
+                    typeSelect: document.getElementById('filter-type'),
+                    runtimeSelect: document.getElementById('filter-runtime'),
+                    platformSelect: document.getElementById('filter-platform'),
+                    audienceSelect: document.getElementById('filter-audience'),
+                    eraSelect: document.getElementById('filter-era'),
+                    genreSelect: document.getElementById('filter-genre'),
+                    certSelect: document.getElementById('filter-cert'),
+                    intensitySelect: document.getElementById('filter-intensity'),
+                    chatPanel: document.getElementById('ai-chat-panel'),
+                    chatLauncher: document.getElementById('chat-launcher-btn'),
+                    chatClose: document.getElementById('close-chat-btn'),
+                    chatAboutBtn: document.getElementById('open-chat-from-about-btn'),
+                    chatMessages: document.getElementById('chat-messages'),
+                    chatForm: document.getElementById('chat-form'),
+                    chatInput: document.getElementById('chat-input')
+                };
+
+                function getAccessBadgeClasses(accessType) {
+                    if (accessType === 'Free') {
+                        return 'bg-success/15 text-success border border-success/30';
+                    }
+                    return 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container';
+                }
+
+                function escapeHtml(value) {
+                    return String(value == null ? '' : value)
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
+                function renderCards(items) {
+                    const capped = items.slice(0, 5);
+                    if (capped.length === 0) {
+                        els.grid.innerHTML = '';
+                        els.grid.classList.add('hidden');
+                        els.noResults.classList.remove('hidden');
+                        els.subtitle.textContent = '0 matches found for your current filters';
+                        return;
+                    }
+
+                    els.noResults.classList.add('hidden');
+                    els.grid.classList.remove('hidden');
+                    els.subtitle.textContent = 'Showing ' + capped.length + ' curated ' + (capped.length === 1 ? 'pick' : 'picks') + ' available to stream in India';
+
+                    els.grid.innerHTML = capped.map(function (item) {
+                        return `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="h-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-lg hover:-translate-y-1 transition-transform duration-state-change ease-state-change flex flex-col"
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-light-surface-container-highest dark:bg-dark-surface-container-highest">
+                <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)} poster" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest/90 via-dark-surface-container-lowest/20 to-transparent"></div>
+                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface font-label text-label-sm border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-sm">${escapeHtml(item.type)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="mono-sm">${escapeHtml(item.cert)}</span>
+                </div>
+                <div class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="material-symbols-outlined text-label-md text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="mono-sm">${escapeHtml(item.rating)}</span>
+                </div>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-3">
+                <header>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">${escapeHtml(item.title)}</h3>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">${escapeHtml(item.year)}</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums mt-0.5" data-design-text-token="mono-sm">
+                    ${escapeHtml(item.language)} • ${escapeHtml(item.duration)}
+                  </p>
+                </header>
+
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  ${escapeHtml(item.hook)}
+                </p>
+
+                <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+                  <p class="font-label text-label-sm text-light-primary dark:text-dark-primary mb-1 flex items-center gap-1" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>
+                    <span>Why this matches your vibe</span>
+                  </p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">${escapeHtml(item.vibeReason)}</p>
+                </div>
+
+                <div class="mt-auto pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-body-md text-electric-blue" aria-hidden="true">play_circle</span>
+                      <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">${escapeHtml(item.platform)}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${getAccessBadgeClasses(item.accessType)}" data-design-text-token="label-sm">${escapeHtml(item.accessType)}</span>
+                  </div>
+
+                  <footer class="flex items-center justify-between gap-2 pt-1">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Checked ${escapeHtml(item.checkedDate)}</span>
+                    <a
+                      href="${escapeHtml(item.tmdbUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 font-label text-label-md text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded"
+                    >
+                      <span data-design-text-token="label-md">View on TMDB</span>
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+                    </a>
+                  </footer>
+                </div>
+              </div>
+            </article>
+          `;
+                    }).join('');
+                }
+
+                function applyFilters() {
+                    const filtered = CATALOG.filter(function (item) {
+                        if (state.language !== 'all' && item.language !== state.language) return false;
+                        if (state.type !== 'all' && item.type !== state.type) return false;
+                        if (state.runtime !== 'all' && item.runtimeBucket !== state.runtime) return false;
+                        if (state.platform !== 'all' && item.platform !== state.platform) return false;
+                        if (state.audience !== 'all' && !item.audience.includes(state.audience)) return false;
+                        if (state.era !== 'all' && item.era !== state.era) return false;
+                        if (state.genre !== 'all' && item.genre !== state.genre) return false;
+                        if (state.cert !== 'all' && item.cert !== state.cert) return false;
+                        if (state.intensity !== 'all' && item.intensity !== state.intensity) return false;
+                        if (state.freeOnly && item.accessType !== 'Free') return false;
+                        if (state.mood && !item.moods.includes(state.mood)) return false;
+
+                        if (state.query.trim()) {
+                            const q = state.query.toLowerCase();
+                            const haystack = [item.title, item.language, item.type, item.genre, item.hook, item.vibeReason, item.moods.join(' '), item.accessType, item.platform].join(' ').toLowerCase();
+                            const terms = q.split(/\s+/).filter(function (w) { return w.length > 2 && !['about', 'under', 'movies', 'movie', 'watch', 'india', 'something', 'tonight', 'for', 'the', 'with'].includes(w); });
+                            if (terms.length > 0 && !terms.some(function (t) { return haystack.includes(t); })) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    });
+
+                    renderCards(filtered);
+                }
+
+                function syncControlsFromState() {
+                    els.langSelect.value = state.language;
+                    els.typeSelect.value = state.type;
+                    els.runtimeSelect.value = state.runtime;
+                    els.platformSelect.value = state.platform;
+                    els.audienceSelect.value = state.audience;
+                    els.eraSelect.value = state.era;
+                    els.genreSelect.value = state.genre;
+                    els.certSelect.value = state.cert;
+                    els.intensitySelect.value = state.intensity;
+                    els.freeBtn.setAttribute('aria-pressed', state.freeOnly ? 'true' : 'false');
+                    if (state.freeOnly) {
+                        els.freeBtn.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container', 'border-electric-blue');
+                    } else {
+                        els.freeBtn.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container', 'border-electric-blue');
+                    }
+                    document.querySelectorAll('.mood-chip').forEach(function (chip) {
+                        const active = chip.getAttribute('data-mood') === state.mood;
+                        chip.classList.toggle('border-electric-blue', active);
+                        chip.classList.toggle('text-electric-blue', active);
+                    });
+                }
+
+                function resetAll() {
+                    state.query = '';
+                    state.language = 'all';
+                    state.type = 'all';
+                    state.runtime = 'all';
+                    state.platform = 'all';
+                    state.audience = 'all';
+                    state.era = 'all';
+                    state.genre = 'all';
+                    state.cert = 'all';
+                    state.intensity = 'all';
+                    state.freeOnly = false;
+                    state.mood = null;
+                    els.searchInput.value = '';
+                    els.vibePill.querySelector('span[data-design-text-token="label-md"]').textContent = 'Vibe: Feel-good & Friendship';
+                    syncControlsFromState();
+                    applyFilters();
+                }
+
+                // Theme toggle
+                els.themeToggleBtn.addEventListener('click', function () {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    els.themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+                });
+
+                // Mobile menu
+                els.mobileMenuBtn.addEventListener('click', function () {
+                    const hidden = els.mobileMenu.classList.toggle('hidden');
+                    els.mobileMenuBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+                });
+
+                // Nav search focus
+                els.navSearchBtn.addEventListener('click', function () {
+                    els.searchInput.focus();
+                    els.searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+
+                // Advanced filters toggle
+                els.toggleAdvBtn.addEventListener('click', function () {
+                    const hidden = els.advPanel.classList.toggle('hidden');
+                    els.toggleAdvBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+                    els.advChevron.textContent = hidden ? 'expand_more' : 'expand_less';
+                });
+
+                // Hero search submit -> connected to /api/chat
+                els.searchForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const q = els.searchInput.value.trim();
+                    if (!q) return;
+                    els.vibePill.querySelector('span[data-design-text-token="label-md"]').textContent = 'Vibe: ' + q.slice(0, 32);
+                    askMovieBuddy(q, true);
+                });
+
+                // Example prompt cards -> connected to /api/chat
+                document.querySelectorAll('.prompt-card').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const prompt = btn.getAttribute('data-prompt') || '';
+                        els.searchInput.value = prompt;
+                        els.vibePill.querySelector('span[data-design-text-token="label-md"]').textContent = 'Vibe: ' + prompt.slice(0, 32);
+                        askMovieBuddy(prompt, true);
+                    });
+                });
+
+                // Select & chip bindings
+                els.langSelect.addEventListener('change', function (e) { state.language = e.target.value; applyFilters(); });
+                els.typeSelect.addEventListener('change', function (e) { state.type = e.target.value; applyFilters(); });
+                els.runtimeSelect.addEventListener('change', function (e) { state.runtime = e.target.value; applyFilters(); });
+                els.platformSelect.addEventListener('change', function (e) { state.platform = e.target.value; applyFilters(); });
+                els.audienceSelect.addEventListener('change', function (e) { state.audience = e.target.value; applyFilters(); });
+                els.eraSelect.addEventListener('change', function (e) { state.era = e.target.value; applyFilters(); });
+                els.genreSelect.addEventListener('change', function (e) { state.genre = e.target.value; applyFilters(); });
+                els.certSelect.addEventListener('change', function (e) { state.cert = e.target.value; applyFilters(); });
+                els.intensitySelect.addEventListener('change', function (e) { state.intensity = e.target.value; applyFilters(); });
+
+                els.freeBtn.addEventListener('click', function () {
+                    state.freeOnly = !state.freeOnly;
+                    syncControlsFromState();
+                    applyFilters();
+                });
+
+                document.querySelectorAll('.mood-chip').forEach(function (chip) {
+                    chip.addEventListener('click', function () {
+                        const m = chip.getAttribute('data-mood');
+                        state.mood = state.mood === m ? null : m;
+                        syncControlsFromState();
+                        applyFilters();
+                    });
+                });
+
+                els.resetBtn.addEventListener('click', resetAll);
+                els.emptyResetBtn.addEventListener('click', resetAll);
+
+                // AI Chat Assistant
+                function openChat() { els.chatPanel.classList.remove('hidden'); }
+                function closeChat() { els.chatPanel.classList.add('hidden'); }
+
+                els.chatLauncher.addEventListener('click', function () {
+                    els.chatPanel.classList.toggle('hidden');
+                });
+                els.chatClose.addEventListener('click', closeChat);
+                els.chatAboutBtn.addEventListener('click', openChat);
+
+                let inFlight = false;
+
+                async function askMovieBuddy(text, shouldOpenChat) {
+                    const query = (text || '').trim();
+                    if (!query || inFlight) return;
+                    inFlight = true;
+                    if (shouldOpenChat) openChat();
+
+                    const userBubble = document.createElement('div');
+                    userBubble.className = 'rounded-lg rounded-tr-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container p-3 ml-6';
+                    userBubble.innerHTML = '<p class="font-body text-body-md"></p>';
+                    userBubble.querySelector('p').textContent = query;
+                    els.chatMessages.appendChild(userBubble);
+
+                    const loadingBubble = document.createElement('div');
+                    loadingBubble.className = 'rounded-lg rounded-tl-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3 mr-4';
+                    loadingBubble.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Searching 3,000 titles...</p>';
+                    els.chatMessages.appendChild(loadingBubble);
+                    els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+
+                    try {
+                        const res = await fetch('/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ query: query })
+                        });
+                        const data = await res.json();
+                        loadingBubble.querySelector('p').textContent = data.answer || 'No response received.';
+                        loadingBubble.querySelector('p').className = 'font-body text-body-md text-light-on-surface dark:text-dark-on-surface whitespace-pre-line';
+                        const cards = data.cards || [];
+                        renderCards(cards);
+                        if (data.blocked || data.no_match) {
+                            els.subtitle.textContent = data.answer || '0 matches found.';
+                            const emptyMsg = els.noResults.querySelector('p');
+                            if (emptyMsg && data.relaxation_suggestions && data.relaxation_suggestions.length) {
+                                emptyMsg.textContent = data.relaxation_suggestions.join(' • ');
+                            } else if (emptyMsg && data.answer) {
+                                emptyMsg.textContent = data.answer;
+                            }
+                        } else if (cards.length > 0 && shouldOpenChat) {
+                            els.grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    } catch (err) {
+                        loadingBubble.querySelector('p').textContent = 'Sorry, Movie Buddy could not reach the server. Please try again.';
+                    } finally {
+                        inFlight = false;
+                        els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+                    }
+                }
+
+                function handleFollowUp(text) {
+                    askMovieBuddy(text, false);
+                }
+
+                document.querySelectorAll('.followup-chip').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        handleFollowUp(btn.getAttribute('data-followup'));
+                    });
+                });
+
+                els.chatForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const val = els.chatInput.value;
+                    els.chatInput.value = '';
+                    handleFollowUp(val);
+                });
+
+                // Initial render (5 matches)
+                applyFilters();
+            })();
+        </script>
+
+
+</body>
+
+</html>

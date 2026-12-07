@@ -1,0 +1,14 @@
+{
+  "total_chunks": 3000,
+  "title_index_keys": 5194,
+  "word_count_stats": {
+    "min": 25,
+    "avg": 89.24,
+    "max": 211
+  },
+  "char_count_stats": {
+    "min": 208,
+    "avg": 617.18,
+    "max": 1320
+  }
+}

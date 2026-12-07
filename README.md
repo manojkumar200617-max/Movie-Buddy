@@ -1,7 +1,7 @@
 # Movie-Buddy
 Build an app called Movie Buddy that recommends movies and series by vibe and tells users where to legally watch them in India
 
-PROBLEM STATEMENT: Movie Buddy, a vibe based movie and series finder for India
+PROBLEM STATEMENT: Movie Buddy, a vibe based movie and series finder for India.
 
 OVERVIEW
 Movie Buddy is a RAG chatbot that recommends movies and series by vibe and tells users where to legally watch them in India. It answers only from a fixed dataset of 3,000 titles.

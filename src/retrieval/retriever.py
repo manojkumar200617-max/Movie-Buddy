@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import threading
 from typing import Any
 
 import chromadb
@@ -137,15 +138,26 @@ class MovieBuddyRetriever:
         )
         self.client = chromadb.PersistentClient(path=str(chroma_dir))
         self.collection = self.client.get_collection(name=collection_name)
-        try:
-            self.embedder = TextEmbedding(
-                model_name=embedding_model,
-                local_files_only=True,
-            )
-        except Exception:
-            if local_files_only:
-                raise
-            self.embedder = TextEmbedding(model_name=embedding_model)
+        self.embedding_model = embedding_model
+        self.local_files_only = local_files_only
+        self._embedder: TextEmbedding | None = None
+        self._embedder_lock = threading.Lock()
+
+    def _get_embedder(self) -> TextEmbedding:
+        """Lazy-load FastEmbed ONNX model on first request so the server binds $PORT immediately."""
+        if self._embedder is None:
+            with self._embedder_lock:
+                if self._embedder is None:
+                    try:
+                        self._embedder = TextEmbedding(
+                            model_name=self.embedding_model,
+                            local_files_only=True,
+                        )
+                    except Exception:
+                        if self.local_files_only:
+                            raise
+                        self._embedder = TextEmbedding(model_name=self.embedding_model)
+        return self._embedder
 
     def _resolve_more_like_seed(self, title_query: str) -> str | None:
         """Resolve a 'more like <title>' seed to a dataset title_id if present."""
@@ -202,9 +214,9 @@ class MovieBuddyRetriever:
                 if hasattr(query_vec, "tolist"):
                     query_vec = query_vec.tolist()
             else:
-                query_vec = next(self.embedder.embed([parsed.vibe_text])).tolist()
+                query_vec = next(self._get_embedder().embed([parsed.vibe_text])).tolist()
         else:
-            query_vec = next(self.embedder.embed([parsed.vibe_text])).tolist()
+            query_vec = next(self._get_embedder().embed([parsed.vibe_text])).tolist()
 
         chroma_where = build_chroma_where(parsed)
         res = self.collection.query(

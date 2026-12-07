@@ -11,6 +11,7 @@ def test_app_routes_and_ui_contract() -> None:
     assert {"/", "/health", "/api/chat"}.issubset(paths)
 
     init_app_state(app, local_files_only=True)
+    assert app.state.retriever._embedder is None, "Embedder must lazy-load on first request"
 
     ui_response = serve_ui()
     ui_path = Path(ui_response.path)
@@ -29,6 +30,7 @@ def test_app_routes_and_ui_contract() -> None:
 def test_chat_endpoint_end_to_end_valid_guardrail_and_no_match(monkeypatch) -> None:
     """Verify /api/chat connects Phase 6 guardrails, Phase 4 retrieval, and Phase 5 output."""
     init_app_state(app, local_files_only=True)
+    assert app.state.retriever._embedder is None, "Embedder must lazy-load on first request"
     # Force deterministic fallback in offline sandbox test so no external network is needed
     monkeypatch.setattr(app.state.generator, "client", None)
 

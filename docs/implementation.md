@@ -181,9 +181,9 @@ Every phase must strictly respect the zero-cost and resource constraints below:
 
 - **Goal:** Deploy Movie Buddy to a public **Render free web service** (`512 MB RAM`) with zero paid add-ons and verify live performance and stability.
 - **Tasks:**
-  1. Add deployment config (`render.yaml` or Render dashboard build/start commands):
-     - Build command: `pip install -r requirements.txt` (and run `scripts/build_index.py` during build if `storage/chroma_db` is not committed, or verify pre-built `storage/` is present).
-     - Start command: single-worker server (e.g., `uvicorn src.app:app --host 0.0.0.0 --port $PORT --workers 1`) to stay under 512 MB RAM.
+  1. Add deployment config ([render.yaml](file:///c:/Users/manoj/OneDrive/Documents/MOVIE%20BUDDY/render.yaml)):
+     - Build command: `pip install -r requirements.txt` (uses committed `data/chroma/` and `data/processed/` as-is—never rebuilds the index on Render).
+     - Start command: `uvicorn src.app:app --host 0.0.0.0 --port $PORT --workers 1` (binds `0.0.0.0:$PORT` immediately; FastEmbed lazy-loads on the first request to stay under `512 MB` RAM).
   2. Configure `GROQ_API_KEY` and model env vars securely in Render's Environment settings (never in Git).
   3. Deploy to Render free tier, monitor startup logs for memory usage and singleton model initialization (`FastEmbed` + `ChromaDB`).
   4. Run live smoke tests against the public Render URL (warm up once, then verify representative queries from the 20-question suite, UI cards, footer attribution, and `< 5s` warm response latency).
